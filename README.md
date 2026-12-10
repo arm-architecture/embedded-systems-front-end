@@ -8,17 +8,19 @@ Aplicación nativa de Android desarrollada en Kotlin que combina una **plataform
 
 El sistema completo se divide en dos proyectos coordinados:
 
-1. **Frontend Android (`master-esp32-app`)**: Aplicación Kotlin (XML + ViewBinding + MVVM + Coroutines + Retrofit/OkHttp/Gson + WebView) que se comunica por HTTP en red local con el robot.
+1. **Frontend Android (`master-esp32-app`)**: Aplicación Kotlin (XML + ViewBinding + MVVM + Coroutines + Retrofit/OkHttp/Gson + WebView + Firebase Auth) que se comunica por HTTP en red local con el robot.
 2. **Backend ESP32 (`TrackedRobot`)**: Firmware en Arduino/ESP-IDF para la placa **Freenove ESP32-WROVER-CAM (FNK0060)** con dos servidores HTTP embebidos en FreeRTOS:
    - **Core 0 — Puerto `80` (`web_api.cpp`, prioridad 6)**: API REST JSON para motores (`/cmd`), ventilador PWM (`/fan`) y lecturas del sensor de gas MQ-2 (`/gas`), además de la tarea periódica `gasTelemetryTask` cada 10 s.
    - **Core 1 — Puerto `81` (`camera_server.cpp`, prioridad 5)**: Transmisión de video MJPEG (`/stream`) desde la cámara OV2640 (con respaldo automático a `RGB565` + conversión JPEG por software si el sensor no soporta JPEG nativo).
+
+El backend está disponible en: [https://github.com/arm-architecture/embedded-systems-back-end](https://github.com/arm-architecture/embedded-systems-back-end)
 
 ---
 
 ## Características del Frontend (`master-esp32-app`)
 
 ### 1. Módulos Educativos (Lecciones 01 a 09)
-Guías ilustradas paso a paso con soporte bilingüe (inglés y español):
+Guías ilustradas paso a paso con soporte bilingüe (inglés y español) y títulos de lección centrados en la parte superior de cada vista:
 - **Lesson 01**: Introducción al microcontrolador ESP32.
 - **Lesson 02**: Pines GPIO y su propósito.
 - **Lesson 03**: Estructura interna y polaridades de la protoboard.
@@ -29,7 +31,15 @@ Guías ilustradas paso a paso con soporte bilingüe (inglés y español):
 - **Lesson 08**: Conectividad Wi-Fi del ESP32 (Estación y Punto de Acceso AP).
 - **Lesson 09**: Arquitectura de transmisión de video y compresión MJPEG en sistemas embebidos.
 
-### 2. Estación de Control Remoto y Telemetría (`Esp32CameraControlActivity`)
+### 2. Autenticación y Control de Acceso con Firebase (`AuthActivity`)
+- **Protección de la Interfaz de Control**: El acceso a la estación de control remoto (`Esp32CameraControlActivity`) está protegido por **Firebase Authentication**.
+- **Funcionalidades de Autenticación**:
+  - **Iniciar Sesión**: Autenticación segura por correo electrónico y contraseña/PIN.
+  - **Registro de Cuenta**: Creación de nueva cuenta con envío automático de correo de verificación (`sendEmailVerification`).
+  - **Recuperación por PIN/Correo**: Envío de enlace o PIN de recuperación al correo electrónico registrado (`sendPasswordResetEmail`).
+- **Seguridad por Sesión**: Cada vez que se sale de la interfaz de control (hacia el menú o al cerrar la actividad), la sesión se cierra automáticamente (`signOut()`), exigiendo autenticación obligatoria en cada nuevo ingreso.
+
+### 3. Estación de Control Remoto y Telemetría (`Esp32CameraControlActivity`)
 - **Configuración de conexión persistente**: Dirección IP del ESP32 y puerto de video (predeterminado `81`) guardados automáticamente en `SharedPreferences`. Los endpoints REST (`/cmd`, `/fan`, `/gas`) siempre se dirigen al puerto `80` normalizando el host ingresado (`Esp32CameraRepository.extractHost`).
 - **Streaming de Video MJPEG (`:81/stream`)**: Visualización en tiempo real dentro de un `WebView` configurado con `WebSettings.LOAD_NO_CACHE`. El botón alterna dinámicamente entre **Rojo** (*Iniciar video*) y **Verde** (*Detener video*).
 - **Control de Motores Táctil (`D-Pad` + Slider PWM)**:
@@ -37,9 +47,8 @@ Guías ilustradas paso a paso con soporte bilingüe (inglés y español):
   - Al soltar (`ACTION_UP` o `ACTION_CANCEL`), se envía automáticamente `GET /cmd?dir=S` para detener ambas orugas de inmediato.
   - Barra deslizable (`SeekBar`) de **Velocidad PWM de motores (`0–255`)**, con valor predeterminado `200` (`DEFAULT_SPEED` en `config.h`) persistido localmente.
 - **Control de Ventilador Blower 5 V (`GPIO 2`, `/fan`)**:
-  - Botón de encendido/apagado rápido y `SeekBar` de ciclo útil PWM (`0–255`).
-  - La petición se envía al soltar el deslizador (`onStopTrackingTouch`) para no saturar los sockets del ESP32.
-  - La interfaz muestra el ciclo aplicado real (`applied_duty`) reportado por el firmware (`0` = apagado; `1–79` elevado automáticamente al mínimo activo `80`; predeterminado `128`).
+  - Botón de encendido/apagado rápido y `SeekBar` de ciclo útil PWM directo (`0–255`, donde `0` es apagado y `255` es máximo).
+  - Admite pulsación táctil (`ACTION_UP` / `ACTION_STOP`) y arrastre fluido para reducir o aumentar el RPM con precisión.
 - **Monitoreo de Sensor de Gas MQ-2 (`/gas`)**:
   - Sondeo automático cada **10 segundos** (sincronizado con `GAS_REPORT_INTERVAL_US` en el ESP32) y botón de actualización manual.
   - Porcentaje calculado de forma uniforme sobre la resolución ADC de **12 bits (`0–4095`)**.
@@ -51,7 +60,7 @@ Guías ilustradas paso a paso con soporte bilingüe (inglés y español):
     - **> 50% o `alert == true`**: Rojo (Parpadeo rápido - Alerta crítica)
 - **Barra de estado HTTP en vivo**: Muestra la URL activa del stream y la confirmación o mensaje de error de cada comando enviado a `/cmd`, `/fan` y `/gas`.
 
-### 3. Internacionalización (i18n) y Preferencias (`PreferencesActivity`)
+### 4. Internacionalización (i18n) y Preferencias (`PreferencesActivity`)
 - Selector dinámico de idioma entre **Español (`es`)** e **Inglés (`en`)** mediante `AppCompatDelegate.setApplicationLocales`.
 - Recursos localizados en `app/src/main/res/values/strings.xml` y `app/src/main/res/values-es/strings.xml`.
 
@@ -74,6 +83,7 @@ app/src/main/java/com/example/master_esp32_app/
 │       └── Esp32CameraRepository.kt   # Normalización de host, URLs y llamadas HTTP
 └── ui_layer/
     ├── view_layer/
+    │   ├── AuthActivity.kt            # Autenticación Firebase (Email/PIN/Registro)
     │   ├── Esp32CameraControlActivity.kt
     │   ├── MenuActivity.kt
     │   ├── PreferencesActivity.kt
@@ -103,7 +113,7 @@ El servidor HTTP del puerto `80` en el ESP32 configura `max_open_sockets = 5` (c
 | Motores L298N (Dirección A) | `IN1 14`, `IN2 13` | Control bidireccional de oruga A |
 | Motores L298N (Dirección B) | `IN3 12`, `IN4 15` | Control bidireccional de oruga B (respetar pines de arranque MTDI/GPIO 15) |
 | Motores L298N (Velocidad) | `ENA` y `ENB` compartidos en `GPIO 33` | `LEDC Timer 1 / Channel 2`, PWM `1 kHz`, 8 bits (`0–255`), `DEFAULT_SPEED = 200` |
-| Ventilador Foxconn 5 V | `GPIO 2` (PWM) | `LEDC Timer 2 / Channel 4`, PWM `25 kHz`, 8 bits (`FAN_MIN_DUTY = 80`, `FAN_DEFAULT_DUTY = 128`) |
+| Ventilador Foxconn 5 V | `GPIO 2` (PWM) | `LEDC Timer 2 / Channel 4`, PWM `25 kHz`, 8 bits (`FAN_DEFAULT_DUTY = 128`) |
 | Sensor de Gas MQ-2 | `GPIO 32` (`ADC1`) | Divisor resistivo `10 kΩ / 10 kΩ`, promedio de 4 muestras cada `10 s`, alerta desde `1.25 V` en pin (~`2.50 V` en sensor) |
 
 ---
@@ -113,13 +123,11 @@ El servidor HTTP del puerto `80` en el ESP32 configura `max_open_sockets = 5` (c
 | Endpoint | Método | Parámetros | Respuesta JSON / Contenido | Uso en la App Android |
 | --- | --- | --- | --- | --- |
 | `http://<ESP32_IP>/cmd` | `GET` | `dir=<F\|B\|L\|R\|S>` (también acepta `forward`, `backward`, `left`, `right`, `stop`), `speed=<0..255>` (opcional, predeterminado `200`) | `{"status":"ok","dir":"F","speed":200}` | D-Pad (`ACTION_DOWN`/`ACTION_UP`) y `SeekBar` de velocidad de motores |
-| `http://<ESP32_IP>/fan` | `GET` | `speed=<0..255>` (opcional, predeterminado `128`) | `200 OK`: `{"status":"ok","requested_duty":128,"applied_duty":128}`<br>`400`/`503`: `{"status":"error","message":"..."}` | Botón ON/OFF del ventilador y `SeekBar` PWM |
+| `http://<ESP32_IP>/fan` | `GET` | `speed=<0..255>` (opcional, predeterminado `128`) | `200 OK`: `{"status":"ok","requested_duty":128,"applied_duty":128}`<br>`400`/`503`: `{"status":"error","message":"..."}` | Botón ON/OFF del ventilador y `SeekBar` PWM (`0–255`) |
 | `http://<ESP32_IP>/gas` | `GET` | Ninguno | `{"raw":480,"pin_v":0.39,"sensor_v":0.78,"alert":false}` | Sondeo cada 10 s y botón *Actualizar* en tarjeta MQ-2 |
 | `http://<ESP32_IP>:81/stream` | `GET` | Ninguno | Flujo continuo `multipart/x-mixed-replace;boundary=frame` (JPEG) | `<img src="...">` dentro de `WebView` (`LOAD_NO_CACHE`) |
 
 Todos los endpoints del puerto `80` incluyen encabezados CORS (`Access-Control-Allow-Origin: *`, soporte `OPTIONS`), `Cache-Control: no-store, no-cache, must-revalidate` y `Connection: close`.
-
-El backend esta disponible en: https://github.com/arm-architecture/embedded-systems-back-end
 
 ---
 
