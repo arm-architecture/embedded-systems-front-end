@@ -41,7 +41,7 @@ Guías ilustradas paso a paso con soporte bilingüe (inglés y español) y títu
 
 ### 3. Estación de Control Remoto y Telemetría (`Esp32CameraControlActivity`)
 - **Panel Superior de Estado y Endpoints (`cardTopStatusHeader`)**: Ubicado de manera prominente en la parte superior de la pantalla de control, muestra en tiempo real la IP actual, el estado devuelto por `/status`, la intensidad de señal (`RSSI`) y las URLs activas para la API REST (Puerto `80`) y la transmisión de video en tiempo real (Puerto `81`), permitiendo al usuario saber exactamente dónde se ejecutan las llamadas y el video.
-- **Descubrimiento por Dirección MAC y Tabla ARP (`f0:16:1d:41:a0:6c`)**: La aplicación consulta automáticamente la tabla ARP del sistema operativo Linux/Android (`/proc/net/arp`) para resolver la dirección IP real asignada al ESP32 a partir de su dirección MAC conocida (`f0:16:1d:41:a0:6c`). Si la entrada no existe aún en la caché ARP, realiza un escaneo de baja latencia en la red inalámbrica local (LAN) para identificar la IP activa y actualizar automáticamente los controles de la aplicación.
+- **Descubrimiento por Dirección MAC y Tabla ARP (ej. `XX:XX:XX:XX:XX:XX`)**: La aplicación consulta automáticamente la tabla ARP del sistema operativo Linux/Android (`/proc/net/arp`) para resolver la dirección IP real asignada al ESP32 a partir de su dirección MAC conocida (ej. `XX:XX:XX:XX:XX:XX`). Si la entrada no existe aún en la caché ARP, realiza un escaneo de baja latencia en la red inalámbrica local (LAN) para identificar la IP activa y actualizar automáticamente los controles de la aplicación.
 - **Configuración de conexión persistente**: Dirección IP del ESP32 y puerto de video (predeterminado `81`) guardados automáticamente en `SharedPreferences`. Los endpoints REST (`/cmd`, `/fan`, `/gas`, `/status`) siempre se dirigen al puerto `80` normalizando el host ingresado (`Esp32CameraRepository.extractHost`).
 - **Consulta de Estado y IP (`/status`)**: Al iniciar la interfaz de control o al pulsar el botón *Ver Estado / IP*, la app consulta automáticamente el endpoint `/status` del ESP32 para extraer y actualizar la dirección IP de comunicación en el campo de texto de la UI, asegurando que el usuario sepa exactamente a qué IP está conectado.
 - **Streaming de Video MJPEG (`:81/stream`)**: Visualización en tiempo real dentro de un `WebView` configurado con `WebSettings.LOAD_NO_CACHE`. El botón alterna dinámicamente entre **Rojo** (*Iniciar video*) y **Verde** (*Detener video*).
@@ -84,7 +84,7 @@ app/src/main/java/com/example/master_esp32_app/
 │   │   ├── Esp32ApiService.kt         # Endpoints Retrofit (@GET /cmd, /fan, /gas, /status)
 │   │   └── Esp32NetworkClient.kt      # Singleton OkHttp + Retrofit + Gson leniente
 │   └── repository/
-│       └── Esp32CameraRepository.kt   # Búsqueda ARP por MAC (f0:16:1d:41:a0:6c), escaneo LAN, normalización de URLs y HTTP
+│       └── Esp32CameraRepository.kt   # Búsqueda ARP por MAC (ej. XX:XX:XX:XX:XX:XX), escaneo LAN, normalización de URLs y HTTP
 └── ui_layer/
     ├── view_layer/
     │   ├── AuthActivity.kt            # Autenticación Firebase (Email/PIN/Registro)
@@ -133,6 +133,25 @@ El servidor HTTP del puerto `80` en el ESP32 configura `max_open_sockets = 5` (c
 | `http://<ESP32_IP>:81/stream` | `GET` | Ninguno | Flujo continuo `multipart/x-mixed-replace;boundary=frame` (JPEG) | `<img src="...">` dentro de `WebView` (`LOAD_NO_CACHE`) |
 
 Todos los endpoints del puerto `80` incluyen encabezados CORS (`Access-Control-Allow-Origin: *`, soporte `OPTIONS`), `Cache-Control: no-store, no-cache, must-revalidate` y `Connection: close`.
+
+---
+
+## Resumen de Corrutinas en Kotlin (*Kotlin Coroutines*)
+
+### ¿Qué son las Corrutinas?
+Las **corrutinas** son un marco de trabajo (*framework*) de diseño de software asíncrono y no bloqueante integrado en Kotlin. A diferencia de los hilos (*threads*) tradicionales del sistema operativo —que son pesados y costosos de crear y alternar—, las corrutinas son "hilos ligeros" (*lightweight threads*). Permiten ejecutar miles de tareas concurrentes sobre un número reducido de hilos reales sin bloquear la interfaz de usuario.
+
+### ¿Para qué sirven?
+1. **Evitar el bloqueo del hilo principal (*Main Thread / UI Thread*)**: En Android, realizar operaciones de red (como solicitudes HTTP), lectura de archivos o procesamiento pesado en el hilo principal provoca congelamientos de pantalla (*lag*), pérdidas de cuadros y fallos **ANR** (*Application Not Responding*). Las corrutinas permiten suspender la ejecución temporalmente mientras se espera una respuesta E/S y reanudarla sin detener la interfaz visual.
+2. **Código asíncrono limpio y secuencial**: Eliminan los llamados *callbacks* anidados (*Callback Hell*) permitiendo escribir código asíncrono mediante funciones de suspensión (`suspend fun`), las cuales se leen de forma secuencial y estructurada.
+3. **Concurrencia estructurada (*Structured Concurrency*)**: Garantizan que las tareas asíncronas estén vinculadas al ciclo de vida de componentes como `ViewModel` (`viewModelScope`) o `Activity` (`lifecycleScope`). Si la pantalla se cierra, las tareas pendientes se cancelan automáticamente, previniendo fugas de memoria (*memory leaks*).
+
+### ¿Para qué se utilizan en este proyecto (`master-esp32-app`)?
+En esta aplicación, las corrutinas se utilizan ampliamente para gestionar la comunicación asíncrona con el microcontrolador ESP32:
+- **Llamadas a la API REST (`Dispatchers.IO`)**: El envío de comandos de motor (`/cmd`), ajuste de ventilador (`/fan`), lectura de gas (`/gas`) y estado (`/status`) se ejecutan fuera del hilo principal usando `withContext(Dispatchers.IO)` y Retrofit.
+- **Sondeo periódico de telemetría (*Gas Sensor Polling*)**: Se utiliza un ciclo no bloqueante `while(isActive)` con `delay(10_000L)` en un `Job` de corrutina para consultar el sensor MQ-2 cada 10 segundos de forma eficiente.
+- **Escaneo concurrente de red local y tabla ARP**: Para resolver la dirección IP del ESP32 a partir de su dirección MAC (ej. `XX:XX:XX:XX:XX:XX`), se utilizan constructores de corrutinas concurrentes (`coroutineScope` y `async`) que escanean la subred inalámbrica local simultáneamente sin congelar la app.
+- **Transmisión reactiva de estado (`StateFlow` & `repeatOnLifecycle`)**: La capa de presentación escucha los cambios emitidos por `Esp32CameraViewModel` mediante corrutinas atadas al ciclo de vida de la vista (`Lifecycle.State.STARTED`).
 
 ---
 
