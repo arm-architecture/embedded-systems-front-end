@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">master-esp32-app</string>
+
+    <!-- Bienvenida y Menú -->
+    <string name="welcome_title">Bienvenido a ESP32 para\nSistemas Embebidos</string>
+    <string name="welcome_diagram_description">Diagrama de sistemas embebidos</string>
+    <string name="welcome_let_begin">¡Comencemos!</string>
+    <string name="menu_lesson_01">  Lección 01: ESP32</string>
+    <string name="menu_lesson_02">  Lección 02: Pines del ESP32</string>
+    <string name="menu_lesson_03">  Lección 03: Protoboard</string>
+    <string name="menu_lesson_04">  Lección 04: Circuito Eléctrico</string>
+    <string name="menu_lesson_05">  Lección 05: Zumbador</string>
+    <string name="menu_lesson_06">  Lección 06: Simbología</string>
+    <string name="menu_lesson_07">  Lección 07: Interruptor</string>
+    <string name="menu_lesson_08">  Lección 08: ESP32 Wi-Fi</string>
+    <string name="menu_lesson_09">  Lección 09: ESP32 Video</string>
+    <string name="menu_control_interface">  Interfaz de Control ESP32</string>
+
+    <!-- Lección 01 y 02 -->
+    <string name="lesson_01_title">Lección 1: Microcontrolador ESP32</string>
+    <string name="lesson_02_title">Lección 2: Pines del ESP32</string>
+    <string name="lesson_03_title">Lección 3: Protoboard</string>
+    <string name="lesson_04_title">Lección 4: Circuito Eléctrico</string>
+    <string name="lesson_05_title">Lección 5: Zumbador</string>
+    <string name="lesson_06_title">Lección 6: Simbología</string>
+    <string name="lesson_07_title">Lección 7: Interruptor</string>
+    <string name="lesson_08_title">Lección 8: ESP32 Wi-Fi</string>
+    <string name="lesson_09_title">Lección 9: ESP32 Video</string>
+    <string name="lesson_01_diagram_description">Diagrama del microcontrolador ESP32</string>
+    <string name="esp32Description">
+        El microcontrolador ESP32-WROVER es un componente de hardware
+        que sirve para construir sistemas embebidos.
+        ¡Puedes construir un semáforo usando diodos LED creando software que
+        interactúe con el hardware del microcontrolador ESP32!
+    </string>
+    <string name="gpio_pins_title">PINES GPIO</string>
+    <string name="gpio_pins_subtitle">¿Qué son?</string>
+    <string name="gpio_pins_description">Un pin GPIO sirve para enviar o recibir señales.\nPuedes usar un pin para encender un LED, por\nejemplo.</string>
+    <string name="gpioOverview">\nUn pin GPIO sirve para enviar o recibir señales. Puedes usar un pin para encender un LED, por ejemplo.</string>
+    <string name="btn_back">Atrás</string>
+    <string name="btn_next">Siguiente</string>
+    <string name="menu_content_description">Menú</string>
+    <string name="esp32_gpio_pins_content_description">Pines GPIO ESP32</string>
+
+    <!-- Lección 03: Protoboard -->
+    <string name="protoboard_title">Protoboard (Placa de pruebas)</string>
+    <string name="protoboard_description">La protoboard es útil para materializar un circuito,\npuedes conectar LEDs, zumbadores, sensores,\nmicrocontroladores como el ESP32 para construir un circuito.\n\nEl propósito de la protoboard es conducir energía hacia\nlos componentes de hardware.</string>
+    <string name="protoboard_rails_title">Estructura interna de la protoboard</string>
+    <string name="protoboard_rails_description">Dentro de la protoboard hay rieles metálicos alineados\nvertical y horizontalmente.\nAl conducir corriente eléctrica a través de la protoboard, preste\natención a cómo conecta\ncables y componentes de hardware; si no lo hace,\nel microcontrolador o los componentes se quemarán.</string>
+    <string name="protoboard_polarities_title">Polaridades de la protoboard</string>
+    <string name="protoboard_polarities_description">¿Recuerdas cómo fluye la corriente a través de la\nprotoboard?\n\nEn la imagen, la línea roja del riel transporta protones mientras que la\nnegra transporta electrones. Si ves la\nprotoboard horizontalmente, la corriente fluye horizontalmente;\npero si se coloca verticalmente, fluye verticalmente. Es importante destacar que la corriente fluye a lo largo de todo el riel.</string>
+
+    <!-- Lección 04: Circuito Eléctrico -->
+    <string name="electrical_circuit_title">Circuito Eléctrico</string>
+    <string name="electrical_circuit_description">Un circuito eléctrico es el conjunto de componentes de hardware
+        que interactúan entre sí con un propósito.
+
+        En la imagen puedes ver un zumbador (un dispositivo que emite sonido),
+        cuatro LEDs (cada uno conectado a una resistencia para controlar el flujo de corriente),
+        y cables para conducir la corriente a través de diferentes canales.</string>
+
+    <!-- Lección 04: LED -->
+    <string name="led_card_title">Diodo Emisor de Luz (LED)</string>
+    <string name="led_symbol_description">Diagrama del símbolo del circuito LED</string>
+    <string name="led_colors_description">Colores de LED: rojo, naranja, amarillo, verde, blanco, azul, púrpura</string>
+    <string name="led_title">LED</string>
+    <string name="led_description">La pata más larga se llama ánodo (conduce corriente positiva),
+        mientras que los electrones fluyen por la pata más corta (cátodo).
+
+        Puedes construir un circuito que emule el comportamiento de un semáforo
+        controlando el tiempo de parpadeo de un LED. Para ello necesitas 3 LEDs,
+        conectados cada uno a un pin GPIO.</string>
+
+    <!-- Lección 04: Resistencia -->
+    <string name="resistance_title">Resistencia</string>
+    <string name="resistance_description">Se requiere una resistencia para controlar la corriente que pasa por el
+        ánodo, evitando que el LED se queme.
+
+        Existen diferentes tipos de resistencias según el valor de resistencia que soportan.</string>
+
+    <!-- Lección 05: Zumbador -->
+    <string name="buzzer_title">Zumbador (Buzzer)</string>
+    <string name="buzzer_description_1">Este componente de hardware sirve para emitir sonido; piénsalo como una alarma. Puedes controlar cuándo suena y por cuánto tiempo.</string>
+    <string name="buzzer_description_2">El zumbador tiene dos patas, una más larga y otra más corta. Se puede conectar a una protoboard y a una fuente de energía como un juego de baterías.</string>
+    <string name="buzzer_connection_title">Conexión del zumbador</string>
+    <string name="buzzer_circuit_top_title">Circuito de batería de 3V y zumbador en serie</string>
+    <string name="buzzer_circuit_title">Circuito eléctrico del zumbador</string>
+    <string name="buzzer_circuit_description">El circuito del zumbador se representa mediante un diagrama eléctrico. Un diagrama de circuito sirve para diseñar lo que deseas construir antes de hacerlo.</string>
+
+    <!-- Lección 06: Simbología -->
+    <string name="resistor_symbol_title">Símbolo de Resistencia</string>
+    <string name="resistor_symbol_description">La resistencia se opone al flujo de corriente. Cada resistencia se usa según la corriente que maneja todo el circuito.</string>
+    <string name="battery_symbol_title">Símbolo de Batería</string>
+    <string name="battery_symbol_description">Este símbolo representa la polaridad de una batería. Es común usar un cable rojo para el lado positivo y un cable negro para la conexión a tierra (GND).</string>
+    <string name="led_symbol_title">Símbolo de LED</string>
+    <string name="led_symbol_description_full">Esta es la representación de un LED. Un LED soporta un máximo de 3.3V. Ten cuidado de no usar más de 3.3V o el LED se quemará.</string>
+    <string name="buzzer_symbol_title">Símbolo de Zumbador</string>
+    <string name="buzzer_symbol_description">Representación del zumbador. Emite un sonido para alertar sobre algún evento.</string>
+    <string name="open_switch">interruptor abierto</string>
+    <string name="closed_switch">interruptor cerrado</string>
+    <string name="switch_title">Interruptor de botón</string>
+    <string name="switch_symbol_description">Representación de un interruptor de botón.</string>
+    <string name="ground_symbol_title">Símbolo de Tierra (GND)</string>
+    <string name="ground_symbol_description">Representación de tierra. Los electrones circulan por los rieles de tierra conduciendo corriente negativa.</string>
+
+    <!-- Lección 07: Interruptor -->
+    <string name="switch_button_title">Interruptor de botón</string>
+    <string name="switch_button_description_1">Este componente sirve para encender o apagar un LED. No tiene polaridad, lo que significa que puedes conectar tierra o corriente a cualquiera de sus patas.</string>
+    <string name="switch_button_description_2">Cuando se presiona el botón, el valor mapea a LOW (equivalente a 0), mientras que al no presionarlo mapea a HIGH (equivalente a 1).</string>
+    <string name="switch_use_case_description_1">Este es un caso de uso donde se utiliza un botón interruptor para encender y apagar una bombilla creando un circuito eléctrico.</string>
+    <string name="switch_use_case_description_2">El diagrama muestra la batería, el interruptor, la bombilla y los cables trabajando juntos para conducir corriente a su destino.</string>
+    <string name="circuit_representation_description">En la imagen superior puedes ver la representación del circuito.</string>
+
+    <!-- Lección 08: ESP32 Wi-Fi -->
+    <string name="wifi_functionality_title">Funcionalidad WiFi del ESP32</string>
+    <string name="wifi_station_diagram_description">Diagrama de estación WiFi del ESP32</string>
+    <string name="wifi_access_point_diagram_description">Diagrama de punto de acceso del ESP32</string>
+    <string name="wifi_description_1">Se puede usar una cámara si tu proyecto lo requiere, por ejemplo para tomar una foto y rastrear el estado físico de algo de tu interés.</string>
+    <string name="wifi_description_2">Tienes la cámara del ESP32 disponible, pero ¿cómo haces para que el ESP32 envíe la foto a tu smartphone?</string>
+    <string name="wifi_description_3">Primero necesitas una red antes de enviar imágenes del ESP32 al smartphone, luego necesitas un cliente WiFi para establecer la conexión configurando el nombre de red y la contraseña. Una vez conectado, puedes programar usando un IDE como Arduino IDE para transmitir y recibir las imágenes.</string>
+    <string name="wifi_access_point_description_1">El ESP32 se puede usar como un punto de acceso (AP), ¿qué significa eso?</string>
+    <string name="wifi_access_point_description_2">Un punto de acceso (AP) ofrece una red para que los dispositivos finales se conecten a él. En este modo, el ESP32 sirve para comunicar diferentes dispositivos a través de la red.</string>
+
+    <!-- Lección 09: ESP32 Video -->
+    <string name="video_esp32_title">Video y Transmisión de Cámara ESP32</string>
+    <string name="video_camera_description">Se puede usar una cámara para transmitir video en tiempo real hacia un dispositivo final como un AP o smartphone.</string>
+    <string name="video_access_point_description">Puedes usar un punto de acceso para capturar video proveniente de un microcontrolador ESP32 mediante una red WiFi.</string>
+    <string name="video_ap_definition">AP (Punto de Acceso): dispositivo de red que sirve para extender una red existente; se usa comúnmente para ampliar el área de cobertura WiFi.</string>
+    <string name="video_architecture_description">Esta es la arquitectura para conectar el ESP32, un punto de acceso y un smartphone (se puede usar un PC como dispositivo secundario).</string>
+    <string name="mjpeg_desc_1">Al transmitir video desde el ESP32, se requiere una compresión de video eficiente para lograr menor latencia y uso de CPU.</string>
+    <string name="mjpeg_desc_2">¿Por qué se requiere compresión de video en sistemas embebidos?</string>
+    <string name="mjpeg_desc_3">En sistemas embebidos existen limitaciones como duración de batería, requisitos de ancho de banda, uso de CPU, latencia y calidad de imagen.</string>
+    <string name="mjpeg_desc_4">MJPEG es ideal para escenarios donde se necesita calidad de imagen y videovigilancia. Una de sus desventajas es el uso de almacenamiento y ancho de banda.</string>
+    <string name="mjpeg_desc_5">Existe otro formato de compresión llamado H.264 que ofrece mejores algoritmos de compresión. Puedes profundizar visitando:</string>
+    <string name="mjpeg_link">https://www.technexion.com/resources/h-264-vs-mjpeg-in-embedded-vision-all-you-need-to-know/</string>
+
+    <!-- Preferencias -->
+    <string name="menu_preferences">Preferencias</string>
+    <string name="preferences_title">Preferencias de Idioma</string>
+    <string name="language_title">Seleccionar Idioma</string>
+    <string name="language_english">Inglés (English)</string>
+    <string name="language_spanish">Español</string>
+    <string name="btn_save">Guardar y Aplicar</string>
+
+    <!-- Pantalla de Control del Robot -->
+    <string name="control_ip_hint">Dirección IP del ESP32</string>
+    <string name="control_port_hint">Puerto de video (81)</string>
+    <string name="control_start_stream">Iniciar video</string>
+    <string name="control_stop_stream">Detener video</string>
+    <string name="control_stream_placeholder">Transmisión de cámara ESP32 apagada\nToca \'Iniciar video\' para conectar</string>
+    <string name="control_source_prefix">Video: %1$s</string>
+    <string name="control_awaiting_ip">Esperando dirección IP…</string>
+    <string name="control_gas_title">Sensor de Gas MQ-2</string>
+    <string name="control_gas_refresh">Actualizar</string>
+    <string name="control_gas_telemetry_placeholder">ADC: &#8212; | Pin: &#8212; V | MQ-2: &#8212; V | NORMAL</string>
+    <string name="control_gas_telemetry_format">ADC: %1$d | Pin: %2$.2f V | MQ-2: %3$.2f V | %4$s</string>
+    <string name="control_gas_status_alert">ALERTA</string>
+    <string name="control_gas_status_normal">NORMAL</string>
+    <string name="control_menu">Menú</string>
+    <string name="control_motor_speed_label">Velocidad PWM motores: %1$d / 255</string>
+    <string name="control_fan_title">Ventilador PWM (GPIO 2)</string>
+    <string name="control_fan_on">Encender ventilador</string>
+    <string name="control_fan_off">Apagar ventilador</string>
+    <string name="control_fan_duty_off">Ciclo: APAGADO (0 / 255)</string>
+    <string name="control_fan_duty_active">Ciclo: %1$d / 255 (mín. activo: 80)</string>
+</resources>

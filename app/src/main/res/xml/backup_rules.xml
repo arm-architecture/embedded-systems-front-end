@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Archivo de reglas de copia de seguridad de muestra; descompilar y personalizar según sea necesario.
+   Consulte https://developer.android.com/guide/topics/data/autobackup
+   para más detalles.
+   Nota: Este archivo se ignora para dispositivos anteriores a API 31
+   Consulte https://developer.android.com/about/versions/12/backup-restore
+-->
+<full-backup-content>
+    <!--
+   <include domain="sharedpref" path="."/>
+   <exclude domain="sharedpref" path="device.xml"/>
+-->
+</full-backup-content>

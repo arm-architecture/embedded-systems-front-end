@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">master-esp32-app</string>
+
+    <!-- Bienvenida y Menú -->
+    <string name="welcome_title">Welcome to ESP32 for\nEmbedded Systems</string>
+    <string name="welcome_diagram_description">Embedded systems diagram</string>
+    <string name="welcome_let_begin">Let\'s Begin!</string>
+    <string name="menu_lesson_01">  Lesson 01: ESP32</string>
+    <string name="menu_lesson_02">  Lesson 02: ESP32 Pins</string>
+    <string name="menu_lesson_03">  Lesson 03: Protoboard</string>
+    <string name="menu_lesson_04">  Lesson 04: Electrical Circuit</string>
+    <string name="menu_lesson_05">  Lesson 05: Buzzer</string>
+    <string name="menu_lesson_06">  Lesson 06: Symbology</string>
+    <string name="menu_lesson_07">  Lesson 07: Switch</string>
+    <string name="menu_lesson_08">  Lesson 08: ESP32 WiFi</string>
+    <string name="menu_lesson_09">  Lesson 09: ESP32 Video</string>
+    <string name="menu_control_interface">  ESP32 Control Interface</string>
+
+    <!-- Títulos de Lección -->
+    <string name="lesson_01_title">Lesson 1: ESP32 Microcontroller</string>
+    <string name="lesson_02_title">Lesson 2: ESP32 Pins</string>
+    <string name="lesson_03_title">Lesson 3: Protoboard</string>
+    <string name="lesson_04_title">Lesson 4: Electrical Circuit</string>
+    <string name="lesson_05_title">Lesson 5: Buzzer</string>
+    <string name="lesson_06_title">Lesson 6: Symbology</string>
+    <string name="lesson_07_title">Lesson 7: Switch</string>
+    <string name="lesson_08_title">Lesson 8: ESP32 WiFi</string>
+    <string name="lesson_09_title">Lesson 9: ESP32 Video</string>
+    <string name="lesson_01_diagram_description">ESP32 Microcontroller diagram</string>
+    <string name="esp32Description">
+        The microcontroller ESP32-WROVER is a piece of hardware which
+        works to build embedded systems.
+        You can build a semaphore using LED diodes by making software to
+        interact with the ESP32 microcontroller hardware!
+    </string>
+    <string name="gpio_pins_title">GPIO PINS</string>
+    <string name="gpio_pins_subtitle">What are they?</string>
+    <string name="gpio_pins_description">a GPIO pin works to send or receive signals.\nYou can use a pin to turn a LED on, for\ninstance.</string>
+    <string name="gpioOverview">\na GPIO pin works to send or receive signals. You can use a pin to turn a LED on, for instance.</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_next">Next</string>
+    <string name="menu_content_description">Menu</string>
+    <string name="esp32_gpio_pins_content_description">ESP32 GPIO Pins</string>
+
+    <!-- Lección 03: Protoboard -->
+    <string name="protoboard_title">Protoboard</string>
+    <string name="protoboard_description">the protoboard is useful to bring into reality a circuit,\nyou can connect LEDs, buzzers, sensors,\nmicrocontrollers like the ESP32 to build a circuit.\n\nthe purpose of the protoboard is to drive flow to\nhardware components.</string>
+    <string name="protoboard_rails_title">Protoboard internal structure</string>
+    <string name="protoboard_rails_description">inside the protoboard there are metal rails which are\nvertical and horizontal aligned.\nWhen driving flow current through the protoboard pay\nattention to how you connect\nwires and hardware components, if you don\'t do that\nthe microcontroller or hardware components would\nburn out.</string>
+    <string name="protoboard_polarities_title">Protoboard polarities</string>
+    <string name="protoboard_polarities_description">Do you remember how current drives through the\nprotoboard?\n\nin the picture the red rail line drives protons while the\nblack rail line drives electrons. if you see the\nprotoboard horizontally the current flows horizontally\nbut if the protoboard is placed vertically the current\nflows vertically. It\'s important to remark that through all\nthe rail the current is flowing.</string>
+
+    <!-- Lección 04: Circuito Eléctrico -->
+    <string name="electrical_circuit_title">Electrical Circuit</string>
+    <string name="electrical_circuit_description">An electrical circuit is the set of hardware components
+        interacting between them for a purpose.
+
+        In the image you can see a buzzer (a thing that makes a sound),
+        four LEDs, each one connected to a resistance to control current
+        flow, and there are cables to drive current through different
+        channels.</string>
+
+    <!-- Lección 04: LED -->
+    <string name="led_card_title">Light Emitting Diode (LED)</string>
+    <string name="led_symbol_description">LED circuit symbol diagram</string>
+    <string name="led_colors_description">LED colors: red, orange, yellow, green, white, blue, purple</string>
+    <string name="led_title">LED</string>
+    <string name="led_description">The largest leg is called the anode — it drives positive current
+        while electrons flow in through the shortest leg (cathode).
+
+        You can build a circuit to emulate a semaphore behaviour by
+        controlling the time a LED flashes. To do that you need 3 LEDs,
+        each one connected to a GPIO pin.</string>
+
+    <!-- Lección 04: Resistencia -->
+    <string name="resistance_title">Resistance</string>
+    <string name="resistance_description">A resistance is required to control the current passing through the
+        anode; that way the LED doesn&#8217;t burn out.
+
+        There are different kinds of resistances. What makes them different
+        is the resistance value they support.</string>
+
+    <!-- Lección 05: Zumbador -->
+    <string name="buzzer_title">Buzzer</string>
+    <string name="buzzer_description_1">This piece of hardware works to make a sound, think of it as an alarm. You can control when it sounds and how long it sounds.</string>
+    <string name="buzzer_description_2">The buzzer has two legs, a larger one and a shorter one. It is possible to connect it to a protoboard and connect it to a power source like a set of batteries.</string>
+    <string name="buzzer_connection_title">Buzzer connection</string>
+    <string name="buzzer_circuit_top_title">3V Series Battery &amp; Buzzer Circuit</string>
+    <string name="buzzer_circuit_title">Buzzer electrical circuit</string>
+    <string name="buzzer_circuit_description">The buzzer circuit is represented by an electrical circuit diagram. A circuit diagram works to design what you want to build before doing it.</string>
+
+    <!-- Lección 06: Simbología -->
+    <string name="resistor_symbol_title">Resistor Symbol</string>
+    <string name="resistor_symbol_description">Resistance resists current flow, there are resistances of different values. Each resistance is used depending on the current flow the whole circuit is driving.</string>
+    <string name="battery_symbol_title">Battery Symbol</string>
+    <string name="battery_symbol_description">This symbol represents the polarity of a battery. it\'s common to see a red cable to be used when connecting to positive side while a black wire is used to make ground connection.</string>
+    <string name="led_symbol_title">LED symbol</string>
+    <string name="led_symbol_description_full">This is the representation of a LED. A LED supports a maximum of 3.3 V. Take care not to use more than 3.3 V because the LED will burn out.</string>
+    <string name="buzzer_symbol_title">Buzzer Symbol</string>
+    <string name="buzzer_symbol_description">This is the representation of the buzzer, remember a buzzer emits a sound to alert of some event happening.</string>
+    <string name="open_switch">open switch</string>
+    <string name="closed_switch">closed switch</string>
+    <string name="switch_title">Button switch</string>
+    <string name="switch_symbol_description">This is the representation of a switch button.</string>
+    <string name="ground_symbol_title">Ground symbol</string>
+    <string name="ground_symbol_description">This is the representation of ground, electrons run over ground rails which drive negative current (electrons).</string>
+
+    <!-- Lección 07: Interruptor -->
+    <string name="switch_button_title">Switch button</string>
+    <string name="switch_button_description_1">This piece of hardware works to make a LED turn on or off. It has no polarity which means you can connect ground or current to any of its legs.</string>
+    <string name="switch_button_description_2">when the button is pressed the value maps to LOW which is equal to 0 while releasing the button maps to HIGH equal to 1</string>
+    <string name="switch_use_case_description_1">This is a use case where a switch button is being used to switch the light bulb on and turn it off. This is achieved by making an electrical circuit and doing its implementation.</string>
+    <string name="switch_use_case_description_2">The diagram shows the battery, the switch button, the light bulb and the wire working together to drive current to its destination.</string>
+    <string name="circuit_representation_description">In the image above you can see the representation of the circuit.</string>
+
+    <!-- Lección 08: ESP32 Wi-Fi -->
+    <string name="wifi_functionality_title">ESP32 wifi functionality</string>
+    <string name="wifi_station_diagram_description">ESP32 WiFi Station diagram</string>
+    <string name="wifi_access_point_diagram_description">ESP32 Access Point diagram</string>
+    <string name="wifi_description_1">a camera can be used if your project requires it. Maybe your project needs to take a photo to track the physical state of something of your interest.</string>
+    <string name="wifi_description_2">Well you have the ESP32 camera available, but how do you make the ESP32 send the picture to your smartphone?</string>
+    <string name="wifi_description_3">You need a network first before sending images from the esp32 to the smartphone, then you need a wifi client to establish the connection by configuring the network name and password. Once you have the esp32 connected to the wifi you can do coding with an IDE like Arduino IDE to make possible the transmission and reception of the pictures you take with the esp32 to process them on your smartphone.</string>
+    <string name="wifi_access_point_description_1">the esp32 can be used as an access point, but what does it mean?</string>
+    <string name="wifi_access_point_description_2">an access point (AP) serves a network so end devices connect to it. In this mode the esp32 works to communicate different devices through the network.</string>
+
+    <!-- Lección 09: ESP32 Video -->
+    <string name="video_esp32_title">ESP32 Video &amp; Camera Transmission</string>
+    <string name="video_camera_description">A camera can be used to transmit real time video towards some end-device like an AP or smartphone.</string>
+    <string name="video_access_point_description">You can use an access point to catch video coming from an ESP32 microcontroller by using a wifi network.</string>
+    <string name="video_ap_definition">AP: an access point is a networking device which works to extend an existing network; it\'s commonly used to extend the area coverage of a wifi network.</string>
+    <string name="video_architecture_description">This is the architecture to connect the esp32, an access point and a smartphone (a pc can be used as a secondary device to capture video), though in this example a smartphone is going to be used.</string>
+    <string name="mjpeg_desc_1">When transmitting video from the ESP32, efficient video compression is required to achieve lower latency and cpu usage.</string>
+    <string name="mjpeg_desc_2">Why is video compression required in embedded systems?</string>
+    <string name="mjpeg_desc_3">In embedded systems there are constraints like battery life, bandwidth requirements, cpu usage, latency and image quality.</string>
+    <string name="mjpeg_desc_4">MJPEG is ideal for scenarios where image quality and video surveillance are needed. One of its disadvantages is its storage and bandwidth usage.</string>
+    <string name="mjpeg_desc_5">There is another video compression format known as H.264 which offers better compression algorithms; you can dive into more detail by visiting:</string>
+    <string name="mjpeg_link">https://www.technexion.com/resources/h-264-vs-mjpeg-in-embedded-vision-all-you-need-to-know/</string>
+
+    <!-- Cadenas de Preferencias -->
+    <string name="menu_preferences">Preferences</string>
+    <string name="preferences_title">Language Preferences</string>
+    <string name="language_title">Select Language</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Spanish (Español)</string>
+    <string name="btn_save">Save &amp; Apply</string>
+
+    <!-- Cadenas de Pantalla de Control -->
+    <string name="control_ip_hint">ESP32 IP address</string>
+    <string name="control_port_hint">Stream port (81)</string>
+    <string name="control_start_stream">Start stream</string>
+    <string name="control_stop_stream">Stop stream</string>
+    <string name="control_stream_placeholder">ESP32 Camera Video Stream Off\nTap \'Start stream\' to connect</string>
+    <string name="control_source_prefix">Stream: %1$s</string>
+    <string name="control_awaiting_ip">Awaiting IP entry…</string>
+    <string name="control_gas_title">MQ-2 Gas Sensor</string>
+    <string name="control_gas_refresh">Refresh</string>
+    <string name="control_gas_telemetry_placeholder">ADC: &#8212; | Pin: &#8212; V | MQ-2: &#8212; V | NORMAL</string>
+    <string name="control_gas_telemetry_format">ADC: %1$d | Pin: %2$.2f V | MQ-2: %3$.2f V | %4$s</string>
+    <string name="control_gas_status_alert">ALERT</string>
+    <string name="control_gas_status_normal">NORMAL</string>
+    <string name="control_menu">Menu</string>
+    <string name="control_motor_speed_label">Motor PWM speed: %1$d / 255</string>
+    <string name="control_fan_title">Blower Fan PWM (GPIO 2)</string>
+    <string name="control_fan_on">Fan ON</string>
+    <string name="control_fan_off">Fan OFF</string>
+    <string name="control_fan_duty_off">Duty: OFF (0 / 255)</string>
+    <string name="control_fan_duty_active">Duty: %1$d / 255 (min active: 80)</string>
+</resources>

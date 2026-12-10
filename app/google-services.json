@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "829580211984",
+    "project_id": "masteresp32",
+    "storage_bucket": "masteresp32.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:829580211984:android:ca5f9c54a086c940125795",
+        "android_client_info": {
+          "package_name": "com.example.master_esp32_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4HOe5V23DWsN235RZEDndL4rHg4As8X8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
