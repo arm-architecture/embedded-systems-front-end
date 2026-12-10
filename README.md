@@ -40,7 +40,10 @@ Guías ilustradas paso a paso con soporte bilingüe (inglés y español) y títu
 - **Seguridad por Sesión**: Cada vez que se sale de la interfaz de control (hacia el menú o al cerrar la actividad), la sesión se cierra automáticamente (`signOut()`), exigiendo autenticación obligatoria en cada nuevo ingreso.
 
 ### 3. Estación de Control Remoto y Telemetría (`Esp32CameraControlActivity`)
-- **Configuración de conexión persistente**: Dirección IP del ESP32 y puerto de video (predeterminado `81`) guardados automáticamente en `SharedPreferences`. Los endpoints REST (`/cmd`, `/fan`, `/gas`) siempre se dirigen al puerto `80` normalizando el host ingresado (`Esp32CameraRepository.extractHost`).
+- **Panel Superior de Estado y Endpoints (`cardTopStatusHeader`)**: Ubicado de manera prominente en la parte superior de la pantalla de control, muestra en tiempo real la IP actual, el estado devuelto por `/status`, la intensidad de señal (`RSSI`) y las URLs activas para la API REST (Puerto `80`) y la transmisión de video en tiempo real (Puerto `81`), permitiendo al usuario saber exactamente dónde se ejecutan las llamadas y el video.
+- **Descubrimiento por Dirección MAC y Tabla ARP (`f0:16:1d:41:a0:6c`)**: La aplicación consulta automáticamente la tabla ARP del sistema operativo Linux/Android (`/proc/net/arp`) para resolver la dirección IP real asignada al ESP32 a partir de su dirección MAC conocida (`f0:16:1d:41:a0:6c`). Si la entrada no existe aún en la caché ARP, realiza un escaneo de baja latencia en la red inalámbrica local (LAN) para identificar la IP activa y actualizar automáticamente los controles de la aplicación.
+- **Configuración de conexión persistente**: Dirección IP del ESP32 y puerto de video (predeterminado `81`) guardados automáticamente en `SharedPreferences`. Los endpoints REST (`/cmd`, `/fan`, `/gas`, `/status`) siempre se dirigen al puerto `80` normalizando el host ingresado (`Esp32CameraRepository.extractHost`).
+- **Consulta de Estado y IP (`/status`)**: Al iniciar la interfaz de control o al pulsar el botón *Ver Estado / IP*, la app consulta automáticamente el endpoint `/status` del ESP32 para extraer y actualizar la dirección IP de comunicación en el campo de texto de la UI, asegurando que el usuario sepa exactamente a qué IP está conectado.
 - **Streaming de Video MJPEG (`:81/stream`)**: Visualización en tiempo real dentro de un `WebView` configurado con `WebSettings.LOAD_NO_CACHE`. El botón alterna dinámicamente entre **Rojo** (*Iniciar video*) y **Verde** (*Detener video*).
 - **Control de Motores Táctil (`D-Pad` + Slider PWM)**:
   - Eventos táctiles de presión (`ACTION_DOWN`) envían `F` (avanzar), `B` (retroceder), `L` (izquierda) o `R` (derecha) con la velocidad seleccionada.
@@ -73,14 +76,15 @@ app/src/main/java/com/example/master_esp32_app/
 ├── data_layer/
 │   ├── model/
 │   │   ├── DeviceItem.kt
+│   │   ├── Esp32StatusResponse.kt     # Modelo JSON de respuesta para /status (IP y estado de red)
 │   │   ├── FanControlResponse.kt      # Modelo JSON de respuesta para /fan
 │   │   ├── GasSensorResponse.kt       # Modelo JSON de respuesta para /gas (ADC 12 bits)
 │   │   └── MotorCommandResponse.kt    # Modelo JSON de respuesta para /cmd
 │   ├── network/
-│   │   ├── Esp32ApiService.kt         # Endpoints Retrofit (@GET /cmd, /fan, /gas)
+│   │   ├── Esp32ApiService.kt         # Endpoints Retrofit (@GET /cmd, /fan, /gas, /status)
 │   │   └── Esp32NetworkClient.kt      # Singleton OkHttp + Retrofit + Gson leniente
 │   └── repository/
-│       └── Esp32CameraRepository.kt   # Normalización de host, URLs y llamadas HTTP
+│       └── Esp32CameraRepository.kt   # Búsqueda ARP por MAC (f0:16:1d:41:a0:6c), escaneo LAN, normalización de URLs y HTTP
 └── ui_layer/
     ├── view_layer/
     │   ├── AuthActivity.kt            # Autenticación Firebase (Email/PIN/Registro)
@@ -125,6 +129,7 @@ El servidor HTTP del puerto `80` en el ESP32 configura `max_open_sockets = 5` (c
 | `http://<ESP32_IP>/cmd` | `GET` | `dir=<F\|B\|L\|R\|S>` (también acepta `forward`, `backward`, `left`, `right`, `stop`), `speed=<0..255>` (opcional, predeterminado `200`) | `{"status":"ok","dir":"F","speed":200}` | D-Pad (`ACTION_DOWN`/`ACTION_UP`) y `SeekBar` de velocidad de motores |
 | `http://<ESP32_IP>/fan` | `GET` | `speed=<0..255>` (opcional, predeterminado `128`) | `200 OK`: `{"status":"ok","requested_duty":128,"applied_duty":128}`<br>`400`/`503`: `{"status":"error","message":"..."}` | Botón ON/OFF del ventilador y `SeekBar` PWM (`0–255`) |
 | `http://<ESP32_IP>/gas` | `GET` | Ninguno | `{"raw":480,"pin_v":0.39,"sensor_v":0.78,"alert":false}` | Sondeo cada 10 s y botón *Actualizar* en tarjeta MQ-2 |
+| `http://<ESP32_IP>/status` | `GET` | Ninguno | `{"status":"ok","ip":"192.168.1.150","rssi":-55}` | Consulta automática de estado y recuperación de IP de comunicación |
 | `http://<ESP32_IP>:81/stream` | `GET` | Ninguno | Flujo continuo `multipart/x-mixed-replace;boundary=frame` (JPEG) | `<img src="...">` dentro de `WebView` (`LOAD_NO_CACHE`) |
 
 Todos los endpoints del puerto `80` incluyen encabezados CORS (`Access-Control-Allow-Origin: *`, soporte `OPTIONS`), `Cache-Control: no-store, no-cache, must-revalidate` y `Connection: close`.

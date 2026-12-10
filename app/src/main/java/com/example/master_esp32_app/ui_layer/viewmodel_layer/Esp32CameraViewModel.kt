@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.master_esp32_app.data_layer.model.Esp32StatusResponse
 import com.example.master_esp32_app.data_layer.model.GasSensorResponse
 import com.example.master_esp32_app.data_layer.repository.Esp32CameraRepository
 import kotlinx.coroutines.Job
@@ -58,12 +59,16 @@ class Esp32CameraViewModel(
     private val _gasSensorData = MutableStateFlow<GasSensorResponse?>(null)
     val gasSensorData: StateFlow<GasSensorResponse?> = _gasSensorData.asStateFlow()
 
+    private val _esp32StatusData = MutableStateFlow<Esp32StatusResponse?>(null)
+    val esp32StatusData: StateFlow<Esp32StatusResponse?> = _esp32StatusData.asStateFlow()
+
     private var gasPollingJob: Job? = null
     private var motorCommandJob: Job? = null
     private var fanCommandJob: Job? = null
 
     init {
         startGasSensorPolling()
+        fetchStatus()
     }
 
     fun updateIpAddress(ip: String) {
@@ -125,6 +130,32 @@ class Esp32CameraViewModel(
         viewModelScope.launch {
             _commandStatus.value = "Leyendo sensor de gas MQ-2..."
             fetchGasSensorData(reportErrors = true)
+        }
+    }
+
+    fun fetchStatus() {
+        viewModelScope.launch {
+            _commandStatus.value = "Buscando ESP32 en la LAN por MAC (${Esp32CameraRepository.TARGET_ESP32_MAC})..."
+            var targetIp = repository.findIpByMac()
+            if (targetIp.isNullOrBlank()) {
+                _commandStatus.value = "Escaneando red local por ARP para MAC f0:16:1d:41:a0:6c..."
+                targetIp = repository.discoverEsp32Ip()
+            }
+
+            val queryIp = targetIp?.takeIf { it.isNotBlank() } ?: _ipAddress.value
+            if (targetIp != null && targetIp != _ipAddress.value) {
+                updateIpAddress(targetIp)
+            }
+
+            _commandStatus.value = "Consultando /status en $queryIp..."
+            val result = repository.fetchEsp32Status(queryIp)
+            result.onSuccess { response ->
+                _esp32StatusData.value = response
+                val ip = response.getEffectiveIp().ifBlank { queryIp }
+                _commandStatus.value = "ESP32 encontrado en IP: $ip (MAC: ${Esp32CameraRepository.TARGET_ESP32_MAC})"
+            }.onFailure { err ->
+                _commandStatus.value = "Error al consultar /status en $queryIp: ${err.localizedMessage ?: "Desconocido"}"
+            }
         }
     }
 

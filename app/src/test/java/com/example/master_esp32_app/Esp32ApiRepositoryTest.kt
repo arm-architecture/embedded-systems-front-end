@@ -1,5 +1,6 @@
 package com.example.master_esp32_app
 
+import com.example.master_esp32_app.data_layer.model.Esp32StatusResponse
 import com.example.master_esp32_app.data_layer.model.FanControlResponse
 import com.example.master_esp32_app.data_layer.model.GasSensorResponse
 import com.example.master_esp32_app.data_layer.model.MotorCommandResponse
@@ -17,6 +18,11 @@ class Esp32ApiRepositoryTest {
         assertEquals("192.168.1.50", Esp32CameraRepository.extractHost("192.168.1.50"))
         assertEquals("192.168.1.50", Esp32CameraRepository.extractHost("http://192.168.1.50:81/stream"))
         assertEquals("192.168.1.50", Esp32CameraRepository.extractHost("  https://192.168.1.50/  "))
+    }
+
+    @Test
+    fun targetMacAddress_isCorrect() {
+        assertEquals("f0:16:1d:41:a0:6c", Esp32CameraRepository.TARGET_ESP32_MAC)
     }
 
     @Test
@@ -40,6 +46,10 @@ class Esp32ApiRepositoryTest {
         assertEquals(
             "http://192.168.1.50/gas",
             Esp32CameraRepository.buildGasUrl("192.168.1.50")
+        )
+        assertEquals(
+            "http://192.168.1.50/status",
+            Esp32CameraRepository.buildStatusUrl("192.168.1.50")
         )
         assertEquals(
             "http://192.168.1.50:81/stream",
@@ -89,5 +99,14 @@ class Esp32ApiRepositoryTest {
             GasSensorResponse::class.java
         )
         assertFalse(gasNormal.alert)
+
+        val status = gson.fromJson(
+            """{"status":"ok","ip":"192.168.1.150","rssi":-55}""",
+            Esp32StatusResponse::class.java
+        )
+        assertEquals("ok", status.status)
+        assertEquals("192.168.1.150", status.ip)
+        assertEquals("192.168.1.150", status.getEffectiveIp())
+        assertEquals(-55, status.rssi)
     }
 }

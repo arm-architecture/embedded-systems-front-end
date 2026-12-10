@@ -164,4 +164,8 @@
     <string name="control_fan_off">Apagar ventilador</string>
     <string name="control_fan_duty_off">Ciclo: APAGADO (0 / 255)</string>
     <string name="control_fan_duty_active">Ciclo: %1$d / 255</string>
+    <string name="control_check_status">Ver Estado / IP</string>
+    <string name="control_header_title">Estado y Endpoints del ESP32 (/status)</string>
+    <string name="control_top_status_format">MAC: f0:16:1d:41:a0:6c | IP: %1$s | Estado: %2$s | RSSI: %3$d dBm</string>
+    <string name="control_top_endpoints_format">API (Port 80): http://%1$s/ | Video (Port 81): http://%1$s:%2$d/stream</string>
 </resources>

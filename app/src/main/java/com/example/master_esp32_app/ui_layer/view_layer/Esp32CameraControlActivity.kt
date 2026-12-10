@@ -78,6 +78,10 @@ class Esp32CameraControlActivity : AppCompatActivity() {
             viewModel.toggleStream()
         }
 
+        binding.btnCheckStatus.setOnClickListener {
+            viewModel.fetchStatus()
+        }
+
         binding.btnRefreshGas.setOnClickListener {
             viewModel.refreshGasSensor()
         }
@@ -276,6 +280,40 @@ class Esp32CameraControlActivity : AppCompatActivity() {
                 launch {
                     viewModel.gasSensorData.collect { data ->
                         updateGasSensorUI(viewModel.gasSensorLevel.value, data)
+                    }
+                }
+
+                launch {
+                    viewModel.esp32StatusData.collect { statusResponse ->
+                        val currentIp = viewModel.ipAddress.value
+                        val currentPort = viewModel.streamPort.value
+                        val effectiveIp = statusResponse?.getEffectiveIp()?.takeIf { it.isNotBlank() } ?: currentIp
+
+                        if (statusResponse != null) {
+                            val ip = statusResponse.getEffectiveIp()
+                            if (ip.isNotBlank() && binding.etIpAddress.text.toString() != ip) {
+                                binding.etIpAddress.setText(ip)
+                                updateSourceBanner(ip, currentPort, viewModel.streamUrl.value)
+                            }
+                            binding.tvTopStatusInfo.text = getString(
+                                R.string.control_top_status_format,
+                                effectiveIp.ifEmpty { "192.168.1.100" },
+                                statusResponse.status.ifEmpty { "ok" },
+                                statusResponse.rssi
+                            )
+                        } else {
+                            binding.tvTopStatusInfo.text = getString(
+                                R.string.control_top_status_format,
+                                effectiveIp.ifEmpty { "192.168.1.100" },
+                                "Conectando...",
+                                0
+                            )
+                        }
+                        binding.tvTopEndpointsInfo.text = getString(
+                            R.string.control_top_endpoints_format,
+                            effectiveIp.ifEmpty { "192.168.1.100" },
+                            currentPort
+                        )
                     }
                 }
             }
