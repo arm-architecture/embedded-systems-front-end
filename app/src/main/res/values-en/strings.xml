@@ -165,5 +165,5 @@
     <string name="control_fan_on">Fan ON</string>
     <string name="control_fan_off">Fan OFF</string>
     <string name="control_fan_duty_off">Duty: OFF (0 / 255)</string>
-    <string name="control_fan_duty_active">Duty: %1$d / 255 (min active: 80)</string>
+    <string name="control_fan_duty_active">Duty: %1$d / 255</string>
 </resources>

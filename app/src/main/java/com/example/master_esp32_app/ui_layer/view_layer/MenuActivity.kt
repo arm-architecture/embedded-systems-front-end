@@ -40,7 +40,7 @@ class MenuActivity : AppCompatActivity()
         }
 
         binding.btnControlInterface.setOnClickListener {
-            val intent = Intent(this, Esp32CameraControlActivity::class.java)
+            val intent = Intent(this, AuthActivity::class.java)
             startActivity(intent)
         }
 

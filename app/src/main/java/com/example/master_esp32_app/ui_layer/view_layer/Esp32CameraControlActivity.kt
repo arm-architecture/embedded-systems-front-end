@@ -25,6 +25,7 @@ import com.example.master_esp32_app.data_layer.repository.Esp32CameraRepository
 import com.example.master_esp32_app.databinding.ActivityCameraControlBinding
 import com.example.master_esp32_app.ui_layer.view_layer.WelcomeActivity.Companion.applyViewCompact
 import com.example.master_esp32_app.ui_layer.viewmodel_layer.Esp32CameraViewModel
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 class Esp32CameraControlActivity : AppCompatActivity() {
@@ -82,8 +83,10 @@ class Esp32CameraControlActivity : AppCompatActivity() {
         }
 
         binding.btnGetBackToMainMenu.setOnClickListener {
+            FirebaseAuth.getInstance().signOut()
             val intent = Intent(this, MenuActivity::class.java)
             startActivity(intent)
+            finish()
         }
 
         // Controles de motor con HTTP GET /cmd?dir=<F|B|L|R|S>&speed=<0..255> al presionar / soltar
@@ -412,6 +415,7 @@ class Esp32CameraControlActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        FirebaseAuth.getInstance().signOut()
         binding.progressBarGasSensor.clearAnimation()
         binding.webViewCamera.stopLoading()
         binding.webViewCamera.loadUrl("about:blank")

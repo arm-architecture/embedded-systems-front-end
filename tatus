@@ -1,0 +1,19 @@
+[33mcommit a829e88e9b918d79c41613606a37fa88e1d87f22[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: arm-architecture <halorich96@live.com.mx>
+Date:   Thu Dec 10 05:52:03 2026 -0600
+
+    front-end finalizado
+
+[33mcommit 0f273168c9bdefec21ad7df9c3590f39fd918e92[m
+Author: arm-architecture <halorich96@live.com.mx>
+Date:   Thu Dec 10 01:54:29 2026 -0600
+
+    Add backend repository link to README
+    
+    Added link to the backend repository for reference.
+
+[33mcommit 8266be9a3e0d2262c54bfe9c31ebbfe719fb8534[m
+Author: arm-architecture <halorich96@live.com.mx>
+Date:   Thu Dec 10 00:21:00 2026 -0600
+
+    frontend finalizado

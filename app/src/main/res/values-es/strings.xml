@@ -163,5 +163,5 @@
     <string name="control_fan_on">Encender ventilador</string>
     <string name="control_fan_off">Apagar ventilador</string>
     <string name="control_fan_duty_off">Ciclo: APAGADO (0 / 255)</string>
-    <string name="control_fan_duty_active">Ciclo: %1$d / 255 (mín. activo: 80)</string>
+    <string name="control_fan_duty_active">Ciclo: %1$d / 255</string>
 </resources>

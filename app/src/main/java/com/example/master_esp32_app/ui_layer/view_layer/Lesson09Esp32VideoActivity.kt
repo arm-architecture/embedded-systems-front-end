@@ -20,7 +20,7 @@ class Lesson09Esp32VideoActivity : AppCompatActivity()
         WelcomeActivity.setBehaviour(
             binding,
             Lesson08Esp32WifiActivity::class.java,
-            Esp32CameraControlActivity::class.java,
+            AuthActivity::class.java,
         )
     }
 }

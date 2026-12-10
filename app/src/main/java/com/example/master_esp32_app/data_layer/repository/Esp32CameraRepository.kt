@@ -14,7 +14,6 @@ object Esp32CameraRepository {
 
     const val DEFAULT_MOTOR_SPEED = 200
     const val DEFAULT_FAN_DUTY = 128
-    const val FAN_MIN_ACTIVE_DUTY = 80
     const val DEFAULT_STREAM_PORT = 81
 
     private val VALID_MOTOR_DIRS = setOf("F", "B", "L", "R", "S")

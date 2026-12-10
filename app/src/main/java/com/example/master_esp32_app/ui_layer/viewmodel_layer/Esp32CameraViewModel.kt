@@ -196,7 +196,7 @@ class Esp32CameraViewModel(
         val nextDuty = if (_fanAppliedDuty.value > 0) {
             0
         } else {
-            lastNonZeroFanDuty.coerceAtLeast(Esp32CameraRepository.FAN_MIN_ACTIVE_DUTY)
+            if (lastNonZeroFanDuty > 0) lastNonZeroFanDuty else 128
         }
         setFanDuty(nextDuty)
     }

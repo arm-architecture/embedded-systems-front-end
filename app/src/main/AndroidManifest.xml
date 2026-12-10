@@ -39,6 +39,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".ui_layer.view_layer.AuthActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui_layer.view_layer.Lesson01Esp32Activity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
