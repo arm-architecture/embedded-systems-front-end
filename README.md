@@ -119,6 +119,8 @@ El servidor HTTP del puerto `80` en el ESP32 configura `max_open_sockets = 5` (c
 
 Todos los endpoints del puerto `80` incluyen encabezados CORS (`Access-Control-Allow-Origin: *`, soporte `OPTIONS`), `Cache-Control: no-store, no-cache, must-revalidate` y `Connection: close`.
 
+El backend esta disponible en: https://github.com/arm-architecture/embedded-systems-back-end
+
 ---
 
 ## Compilación y Pruebas (Android)
