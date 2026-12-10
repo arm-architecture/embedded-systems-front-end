@@ -131,6 +131,9 @@ class Esp32CameraControlActivity : AppCompatActivity() {
         binding.seekBarFanSpeed.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 updateFanDutyText(progress)
+                if (fromUser && progress == 0) {
+                    viewModel.setFanDuty(0)
+                }
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar?) {
@@ -143,6 +146,16 @@ class Esp32CameraControlActivity : AppCompatActivity() {
                 viewModel.setFanDuty(duty)
             }
         })
+
+        @SuppressLint("ClickableViewAccessibility")
+        binding.seekBarFanSpeed.setOnTouchListener { v, event ->
+            if (event.action == MotionEvent.ACTION_UP) {
+                isDraggingFanSeekBar = false
+                val progress = (v as SeekBar).progress
+                viewModel.setFanDuty(progress)
+            }
+            false
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
